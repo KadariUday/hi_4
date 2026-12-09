@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fffaf4">
+  <meta name="description" content="Fresh, feel-good food made with care. Explore the Food Munch menu, order online, or reserve your table.">
+  <title>Food Munch — Good food, good mood</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="styles.css" rel="stylesheet">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <nav class="navbar navbar-expand-lg site-nav sticky-top" aria-label="Main navigation">
+    <div class="container">
+      <a class="navbar-brand brand" href="#home" aria-label="Food Munch home">
+        <span class="brand-mark" aria-hidden="true">fm</span>
+        <span>food <strong>munch</strong><small>GOOD FOOD, GOOD MOOD</small></span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navLinks" aria-controls="navLinks" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navLinks">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
+          <li class="nav-item"><a class="nav-link" href="#menu">Our menu</a></li>
+          <li class="nav-item"><a class="nav-link" href="#story">Our story</a></li>
+          <li class="nav-item"><a class="nav-link" href="#reservation">Reservations</a></li>
+          <li class="nav-item d-flex gap-2 mt-3 mt-lg-0">
+            <button class="icon-button theme-toggle" type="button" id="themeToggle" aria-label="Switch to dark theme" aria-pressed="false">
+              <span class="theme-icon" aria-hidden="true">☾</span>
+            </button>
+            <button class="btn btn-primary order-nav" type="button" data-bs-toggle="offcanvas" data-bs-target="#cartPanel" aria-controls="cartPanel">
+              Your order <span class="cart-count" id="navCartCount">0</span>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main-content">
+    <section class="hero-section" id="home">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow"><span class="eyebrow-dot"></span> MADE FRESH, EVERY DAY</span>
+          <h1>A little joy<br>on <span>every plate.</span></h1>
+          <p>Good food brings us together. Find your new favorite, made from fresh ingredients and served with a whole lot of love.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" href="#menu">Explore the menu <span aria-hidden="true">→</span></a>
+            <a class="text-link" href="#reservation">Book a table <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="hero-social-proof">
+            <div class="avatar-stack" aria-hidden="true"><span>J</span><span>M</span><span>A</span><span>+</span></div>
+            <div><strong>4.9 out of 5</strong><small>Loved by our neighborhood</small></div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-image" role="img" aria-label="Freshly served colorful restaurant meal"></div>
+          <div class="floating-note"><span class="note-icon" aria-hidden="true">✦</span><span><strong>Fresh & local</strong><small>Always in season</small></span></div>
+          <div class="hero-stamp" aria-hidden="true"><span>MADE WITH</span><strong>♥</strong><span>IN EVERY BITE</span></div>
+        </div>
+      </div>
+      <div class="hero-wave" aria-hidden="true"></div>
+    </section>
+
+    <section class="features-strip" aria-label="Why choose Food Munch">
+      <div class="container feature-grid">
+        <div class="feature-item"><span class="feature-icon" aria-hidden="true">✿</span><span><strong>Fresh ingredients</strong><small>Picked for peak flavor</small></span></div>
+        <div class="feature-item"><span class="feature-icon" aria-hidden="true">⌁</span><span><strong>Made with care</strong><small>Every dish, every day</small></span></div>
+        <div class="feature-item"><span class="feature-icon" aria-hidden="true">♧</span><span><strong>Something for everyone</strong><small>Veggie-friendly favorites</small></span></div>
+      </div>
+    </section>
+
+    <section class="menu-section section-pad" id="menu">
+      <div class="container">
+        <div class="section-heading text-center">
+          <span class="eyebrow">A FEW HOUSE FAVORITES</span>
+          <h2>Made to make you <span>smile.</span></h2>
+          <p>Thoughtful ingredients, familiar favorites, and a little something unexpected.</p>
+        </div>
+        <div class="menu-controls">
+          <div class="category-list" id="categoryFilters" role="group" aria-label="Filter menu by category"></div>
+          <label class="search-box">
+            <span class="visually-hidden">Search menu</span>
+            <span aria-hidden="true">⌕</span>
+            <input id="menuSearch" type="search" placeholder="Find a favorite..." autocomplete="off">
+          </label>
+        </div>
+        <div class="row g-4" id="menuGrid" aria-live="polite"></div>
+        <p class="empty-menu d-none" id="emptyMenu">No dishes found. Try another search.</p>
+        <div class="menu-footnote"><span aria-hidden="true">✳</span> Please let us know about any allergies when ordering.</div>
+      </div>
+    </section>
+
+    <section class="story-section section-pad" id="story">
+      <div class="container story-grid">
+        <div class="story-visual">
+          <div class="story-image" role="img" aria-label="Chef preparing a fresh meal in the kitchen"></div>
+          <div class="story-caption"><span aria-hidden="true">✦</span> A table worth gathering around</div>
+        </div>
+        <div class="story-copy">
+          <span class="eyebrow">A GOOD MEAL IS A GOOD MEMORY</span>
+          <h2>Our kind of <span>comfort.</span></h2>
+          <p>Food Munch started with a simple idea: make the kind of food you want to share. We work with local growers, cook in small batches, and save you a seat.</p>
+          <p>Whether it's your Tuesday treat or a table full of friends, there's always room for one more.</p>
+          <a class="text-link" href="#reservation">Come say hello <span aria-hidden="true">→</span></a>
+          <div class="story-stat"><strong>100%</strong><span>made with a little<br>extra love</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="reservation-section section-pad" id="reservation">
+      <div class="container reservation-wrap">
+        <div class="reservation-intro">
+          <span class="eyebrow">YOUR TABLE IS WAITING</span>
+          <h2>Make it a <span>date.</span></h2>
+          <p>Good company, something delicious, and nowhere else you need to be. Tell us when to save you a seat.</p>
+          <div class="reservation-details">
+            <p><span aria-hidden="true">◷</span><span><strong>We're open</strong><small>Mon–Sun · 11:00 am–10:00 pm</small></span></p>
+            <p><span aria-hidden="true">⌖</span><span><strong>Come find us</strong><small>42 Garden Lane, Your City</small></span></p>
+          </div>
+        </div>
+        <div class="reservation-card">
+          <h3>Save your seat</h3>
+          <p class="form-intro">We can't wait to see you.</p>
+          <form id="reservationForm">
+            <div class="mb-3">
+              <label class="form-label" for="guestName">Your name</label>
+              <input class="form-control" id="guestName" name="name" type="text" autocomplete="name" placeholder="e.g. Jamie Lee" required minlength="2" maxlength="60">
+              <div class="invalid-feedback">Please enter your name (at least 2 characters).</div>
+            </div>
+            <div class="row g-3">
+              <div class="col-sm-6 mb-3">
+                <label class="form-label" for="bookingDate">Date</label>
+                <input class="form-control" id="bookingDate" name="date" type="date" required>
+                <div class="invalid-feedback">Choose today or a future date.</div>
+              </div>
+              <div class="col-sm-6 mb-3">
+                <label class="form-label" for="bookingTime">Time</label>
+                <select class="form-select" id="bookingTime" name="time" required>
+                  <option value="">Choose a time</option>
+                  <option>11:00 am</option><option>12:00 pm</option><option>1:00 pm</option><option>2:00 pm</option>
+                  <option>5:00 pm</option><option>6:00 pm</option><option>7:00 pm</option><option>8:00 pm</option><option>9:00 pm</option>
+                </select>
+                <div class="invalid-feedback">Please choose a time.</div>
+              </div>
+            </div>
+            <div class="mb-4">
+              <label class="form-label" for="guestCount">Number of guests</label>
+              <select class="form-select" id="guestCount" name="guests" required>
+                <option value="1">1 guest</option><option value="2" selected>2 guests</option><option value="3">3 guests</option><option value="4">4 guests</option><option value="5">5 guests</option><option value="6">6 guests</option>
+              </select>
+            </div>
+            <button class="btn btn-primary w-100" type="submit">Request a reservation <span aria-hidden="true">→</span></button>
+            <p class="form-note">Your booking is confirmed right here—no account needed.</p>
+          </form>
+          <div class="reservation-confirmation d-none" id="reservationConfirmation" role="status" tabindex="-1">
+            <span class="confirmation-icon" aria-hidden="true">✓</span>
+            <h4>You're on our list!</h4>
+            <p id="confirmationDetails"></p>
+            <button class="text-link" type="button" id="newReservation">Make another reservation</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-main">
+      <a class="navbar-brand brand" href="#home">
+        <span class="brand-mark" aria-hidden="true">fm</span>
+        <span>food <strong>munch</strong><small>GOOD FOOD, GOOD MOOD</small></span>
+      </a>
+      <p>Made with love, served with a smile. <span aria-hidden="true">♥</span></p>
+      <a href="#home" class="back-top">Back to top ↑</a>
+    </div>
+    <div class="container footer-bottom"><span>© <span id="currentYear"></span> Food Munch</span><span>Good food is always a good idea.</span></div>
+  </footer>
+
+  <div class="offcanvas offcanvas-end cart-panel" tabindex="-1" id="cartPanel" aria-labelledby="cartTitle">
+    <div class="offcanvas-header">
+      <div><span class="eyebrow">THE GOOD STUFF</span><h2 class="offcanvas-title" id="cartTitle">Your order <span class="cart-count" id="panelCartCount">0</span></h2></div>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close order"></button>
+    </div>
+    <div class="offcanvas-body">
+      <div id="cartItems"></div>
+      <div class="cart-empty" id="cartEmpty"><span aria-hidden="true">♡</span><h3>Your cart is hungry.</h3><p>Add something delicious from our menu.</p><button class="btn btn-primary" type="button" data-bs-dismiss="offcanvas">Browse menu</button></div>
+      <div class="cart-summary d-none" id="cartSummary">
+        <div class="subtotal-line"><span>Subtotal</span><strong id="cartSubtotal">$0.00</strong></div>
+        <p>Taxes and any applicable fees are calculated at checkout.</p>
+        <button class="btn btn-primary w-100" id="checkoutButton" type="button">Place your order <span aria-hidden="true">→</span></button>
+        <p class="checkout-note">Demo checkout · No payment will be taken</p>
+      </div>
+    </div>
+  </div>
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div class="toast order-toast" id="orderToast" role="status" aria-live="polite" aria-atomic="true">
+      <div class="toast-body"><span aria-hidden="true">✓</span> <span id="toastMessage">Added to your order</span><button type="button" class="btn-close ms-auto" data-bs-dismiss="toast" aria-label="Close"></button></div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

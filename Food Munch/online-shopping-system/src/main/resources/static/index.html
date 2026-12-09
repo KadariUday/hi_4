@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Shop considered everyday goods from the Online Store.">
+  <meta name="theme-color" content="#f8f7f3">
+  <title>Goods & Gather — Thoughtful things, every day</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="/styles.css" rel="stylesheet">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to products</a>
+  <div class="announcement">A little more thoughtful. A little less ordinary. <span>Free shipping over $75</span></div>
+  <header class="site-header sticky-top">
+    <nav class="navbar navbar-expand-lg container" aria-label="Main navigation">
+      <a class="navbar-brand brand" href="/" aria-label="Goods and Gather home"><span class="brand-mark" aria-hidden="true">g.</span> goods <strong>& gather</strong></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav mx-auto">
+          <li class="nav-item"><a class="nav-link" href="#shop">Shop all</a></li>
+          <li class="nav-item"><a class="nav-link" href="#story">Our approach</a></li>
+          <li class="nav-item"><a class="nav-link" href="#newsletter">Journal</a></li>
+        </ul>
+        <button class="cart-trigger" type="button" data-bs-toggle="offcanvas" data-bs-target="#cartPanel" aria-controls="cartPanel" aria-label="Open shopping bag">
+          <span aria-hidden="true">Bag</span><span class="bag-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">GOOD THINGS, WELL MADE</span>
+        <h1>Make room<br>for <em>everyday</em> good.</h1>
+        <p>Thoughtful finds for slower mornings, softer landings, and everything in between.</p>
+        <a class="btn shop-button" href="#shop">Find your something <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="hero-photo" role="img" aria-label="Carefully arranged home and lifestyle goods">
+        <span class="hero-note">Everyday, made a little better.</span>
+      </div>
+      <div class="hero-side-note">OBJECTS FOR A LIFE WELL LIVED · EST. 2026</div>
+    </section>
+
+    <section class="trust-strip" aria-label="Our values">
+      <div><span aria-hidden="true">✳</span> Considered materials</div>
+      <div><span aria-hidden="true">↗</span> Small-batch makers</div>
+      <div><span aria-hidden="true">♡</span> Made to be kept</div>
+    </section>
+
+    <section class="catalog section-space" id="shop">
+      <div class="section-heading">
+        <div><span class="eyebrow">THE GOOD STUFF</span><h2>Find your new <em>favorite.</em></h2></div>
+        <p>Useful, beautiful things. No occasion necessary.</p>
+      </div>
+      <div class="catalog-tools">
+        <div class="category-tabs" id="categoryTabs" role="group" aria-label="Filter products by category"></div>
+        <label class="search-control"><span aria-hidden="true">⌕</span><span class="visually-hidden">Search products</span><input id="productSearch" type="search" placeholder="Search the shop" autocomplete="off"></label>
+      </div>
+      <div class="catalog-status" id="catalogStatus" role="status" aria-live="polite"></div>
+      <div class="row g-4 product-grid" id="productGrid"></div>
+      <div class="empty-state d-none" id="emptyState">Nothing found just yet. Try another search.</div>
+    </section>
+
+    <section class="story section-space" id="story">
+      <div class="story-image" role="img" aria-label="Warm, thoughtfully designed living space"></div>
+      <div class="story-copy">
+        <span class="eyebrow">BUY LESS. LOVE IT LONGER.</span>
+        <h2>Good things<br>have <em>stories.</em></h2>
+        <p>We look for the pieces that make everyday routines feel a little more special. Honest materials, useful design, and makers who care about the details.</p>
+        <a href="#shop" class="underlined-link">Meet your next favorite <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <section class="newsletter section-space" id="newsletter">
+      <span class="eyebrow">A NOTE FROM THE SHOP</span>
+      <h2>A little good in your inbox.</h2>
+      <p>New finds, thoughtful ideas, and the occasional hello. No noise.</p>
+      <form class="newsletter-form" id="newsletterForm">
+        <label class="visually-hidden" for="newsletterEmail">Email address</label>
+        <input id="newsletterEmail" type="email" placeholder="Your email address" required>
+        <button type="submit" aria-label="Subscribe">Join us <span aria-hidden="true">→</span></button>
+      </form>
+      <p class="newsletter-status" id="newsletterStatus" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-top"><a class="brand footer-brand" href="/"><span class="brand-mark" aria-hidden="true">g.</span> goods <strong>& gather</strong></a><p>Good things for the everyday.</p><a class="back-top" href="#main">Back to top ↑</a></div>
+    <div class="container footer-bottom"><span>© <span id="year"></span> Goods & Gather</span><span>Made for living, not just looking.</span></div>
+  </footer>
+
+  <div class="offcanvas offcanvas-end cart-panel" tabindex="-1" id="cartPanel" aria-labelledby="cartHeading">
+    <div class="offcanvas-header"><div><span class="eyebrow">A FEW GOOD THINGS</span><h2 class="offcanvas-title" id="cartHeading">Your bag <span class="bag-count" id="panelCartCount">0</span></h2></div><button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close bag"></button></div>
+    <div class="offcanvas-body">
+      <div id="cartLines"></div>
+      <div class="cart-empty" id="cartEmpty"><span aria-hidden="true">○</span><h3>Your bag is taking a breather.</h3><p>Find something that feels like you.</p><button class="btn shop-button" type="button" data-bs-dismiss="offcanvas">Explore the shop</button></div>
+      <div class="cart-bottom d-none" id="cartBottom"><div class="subtotal"><span>Subtotal</span><strong id="cartSubtotal">$0.00</strong></div><p>Shipping and taxes calculated at checkout.</p><button class="btn shop-button w-100" id="checkoutButton" type="button">Continue to checkout <span aria-hidden="true">→</span></button><small>Secure checkout · Demo store</small></div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="checkoutModal" tabindex="-1" aria-labelledby="checkoutTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered"><div class="modal-content checkout-modal">
+      <div class="modal-header"><div><span class="eyebrow">ALMOST YOURS</span><h2 class="modal-title" id="checkoutTitle">A few details.</h2></div><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close checkout"></button></div>
+      <div class="modal-body">
+        <form id="checkoutForm" novalidate>
+          <div class="mb-3"><label class="form-label" for="customerName">Your name</label><input class="form-control" id="customerName" name="customerName" autocomplete="name" required maxlength="100"><div class="invalid-feedback">Please enter your name.</div></div>
+          <div class="mb-3"><label class="form-label" for="customerEmail">Email address</label><input class="form-control" id="customerEmail" name="email" type="email" autocomplete="email" required maxlength="254"><div class="invalid-feedback">Enter a valid email address.</div></div>
+          <div class="mb-3"><label class="form-label" for="shippingAddress">Shipping address</label><textarea class="form-control" id="shippingAddress" name="shippingAddress" rows="2" autocomplete="street-address" required maxlength="500"></textarea><div class="invalid-feedback">Please enter your shipping address.</div></div>
+          <p class="checkout-total">Order total <strong id="checkoutTotal">$0.00</strong></p>
+          <button class="btn shop-button w-100" id="submitOrder" type="submit">Place my order <span aria-hidden="true">→</span></button>
+          <p class="checkout-footnote">Demo project: no payment information is collected.</p>
+        </form>
+        <div class="order-confirmation d-none" id="orderConfirmation" role="status" tabindex="-1"><span class="success-mark" aria-hidden="true">✓</span><h3>Order placed. Good choice.</h3><p id="confirmationText"></p><button class="underlined-link" type="button" data-bs-dismiss="modal">Back to the shop</button></div>
+      </div>
+    </div></div>
+  </div>
+  <div class="toast-container position-fixed bottom-0 end-0 p-3"><div class="toast app-toast" id="appToast" role="status" aria-live="polite"><div class="toast-body"><span id="toastText"></span><button class="btn-close ms-auto" type="button" data-bs-dismiss="toast" aria-label="Close notification"></button></div></div></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
